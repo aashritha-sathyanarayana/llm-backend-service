@@ -16,6 +16,7 @@ from cache import (
     get_cache_stats,
     clear_expired
 )
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="LLM Service",
@@ -25,7 +26,16 @@ app = FastAPI(
     ),
     version="1.0.0"
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://llm-studio-frontend.vercel.app",
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 async def root():
