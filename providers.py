@@ -40,7 +40,7 @@ async def generate_response(provider_name, messages):
         model=provider.model,
         messages=messages,
         temperature=0.2,
-        max_tokens=512,
+        max_tokens=4096,
     )
 
     elapsed_time = time.perf_counter() - start_time
@@ -83,7 +83,7 @@ async def stream_response(provider_name, messages):
         model=provider.model,
         messages=messages,
         temperature=0.2,
-        max_tokens=512,
+        max_tokens=4096,
         stream=True
     )
 

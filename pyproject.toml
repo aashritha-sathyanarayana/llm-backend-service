@@ -8,6 +8,7 @@ dependencies = [
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
+    "tzdata>=2026.6",
     "uvicorn[standard]>=0.55.0",
 ]
 

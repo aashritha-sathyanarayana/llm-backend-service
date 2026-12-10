@@ -1,9 +1,10 @@
 
-from pydantic import BaseModel, Field
+from datetime import date as Date
+
+from pydantic import BaseModel, Field, ConfigDict
 
 
 class ChatRequest(BaseModel):
-
     message: str = Field(
         ...,
         min_length=1,
@@ -18,7 +19,6 @@ class ChatRequest(BaseModel):
 
 
 class ExtractRequest(BaseModel):
-
     text: str = Field(
         ...,
         min_length=1,
@@ -27,12 +27,16 @@ class ExtractRequest(BaseModel):
     )
 
 
-class ExtractedData(BaseModel):
+class Payment(BaseModel):
+    model_config = ConfigDict(extra="forbid")
 
     name: str | None = None
-
     amount: float | None = None
-
     currency: str | None = None
+    date: Date | None = None
 
-    date: str | None = None
+
+class ExtractedData(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    payments: list[Payment] = Field(default_factory=list)
