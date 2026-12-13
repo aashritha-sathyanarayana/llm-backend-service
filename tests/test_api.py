@@ -3,6 +3,8 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
+from unittest.mock import AsyncMock, MagicMock
+
 import main
 
 
@@ -53,7 +55,6 @@ def test_chat_streaming_success(monkeypatch):
     assert "Artificial intelligence" in response.text
     assert "[DONE]" in response.text
 
-
 def test_extract_success(monkeypatch):
     async def fake_route(messages):
         return {
@@ -61,10 +62,14 @@ def test_extract_success(monkeypatch):
             "provider": "Groq",
             "model": "openai/gpt-oss-120b",
             "answer": json.dumps({
-                "name": "Rahul",
-                "amount": 500,
-                "currency": "INR",
-                "date": "3 Dec"
+                "payments": [
+                    {
+                        "name": "Rahul",
+                        "amount": 500,
+                        "currency": "INR",
+                        "date": None
+                    }
+                ]
             }),
             "response_time": 0.5,
             "input_tokens": 30,
@@ -81,11 +86,12 @@ def test_extract_success(monkeypatch):
     assert response.status_code == 200
 
     result = response.json()
+    payment = result["data"]["payments"][0]
 
-    assert result["data"]["name"] == "Rahul"
-    assert result["data"]["amount"] == 500
-    assert result["data"]["currency"] == "INR"
-
+    assert payment["name"] == "Rahul"
+    assert payment["amount"] == 500
+    assert payment["currency"] == "INR"
+    assert payment["date"] is None
 
 def test_extract_provider_failure(monkeypatch):
     async def fake_route(messages):
@@ -158,10 +164,14 @@ def test_extract_cache_hit(monkeypatch):
         "provider": "Groq",
         "model": "openai/gpt-oss-120b",
         "data": {
-            "name": "Rahul",
-            "amount": 500,
-            "currency": "INR",
-            "date": "3 Dec"
+            "payments": [
+                {
+                    "name": "Rahul",
+                    "amount": 500,
+                    "currency": "INR",
+                    "date": None
+                }
+            ]
         },
         "response_time": 0.5,
         "total_execution_time": 0.6,
@@ -194,8 +204,124 @@ def test_extract_cache_hit(monkeypatch):
     assert response.status_code == 200
 
     result = response.json()
+    payment = result["data"]["payments"][0]
 
     assert result["cache_hit"] is True
     assert result["response_time"] == 0
-    assert result["data"]["name"] == "Rahul"
-    assert result["data"]["amount"] == 500
+    assert payment["name"] == "Rahul"
+    assert payment["amount"] == 500
+    assert payment["currency"] == "INR"
+    assert payment["date"] is None
+
+def test_rag_answer_success(monkeypatch):
+    fake_generator = MagicMock()
+
+    fake_generator.generate = AsyncMock(
+        return_value={
+            "status": "success",
+            "answer": "Discrete Structures carries 4 credits.",
+            "sources": [
+                {
+                    "source": "sample.pdf",
+                    "page_number": 3
+                }
+            ],
+            "provider": "Groq",
+            "model": "test-model",
+            "retrieved_chunks": 20,
+            "reranked_chunks": 5,
+        }
+    )
+
+    monkeypatch.setattr(
+        main,
+        "rag_answer_generator",
+        fake_generator
+    )
+
+    response = client.post(
+        "/rag/answer",
+        json={
+            "question": "How many credits does Discrete Structures have?"
+        }
+    )
+
+    assert response.status_code == 200
+
+    result = response.json()
+
+    assert result["status"] == "success"
+    assert "4 credits" in result["answer"]
+    assert result["provider"] == "Groq"
+    assert result["sources"][0]["page_number"] == 3
+    assert result["retrieved_chunks"] == 20
+    assert result["reranked_chunks"] == 5
+    assert "total_execution_time" in result
+
+
+def test_rag_answer_insufficient_context(monkeypatch):
+    fake_generator = MagicMock()
+
+    fake_generator.generate = AsyncMock(
+        return_value={
+            "status": "insufficient_context",
+            "answer": "The document does not provide sufficient information.",
+            "sources": [],
+            "provider": None,
+            "model": None,
+        }
+    )
+
+    monkeypatch.setattr(
+        main,
+        "rag_answer_generator",
+        fake_generator
+    )
+
+    response = client.post(
+        "/rag/answer",
+        json={"question": "Unknown subject"}
+    )
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "insufficient_context"
+    assert response.json()["sources"] == []
+
+
+def test_rag_answer_provider_failure(monkeypatch):
+    fake_generator = MagicMock()
+
+    fake_generator.generate = AsyncMock(
+        side_effect=RuntimeError("All providers failed")
+    )
+
+    monkeypatch.setattr(
+        main,
+        "rag_answer_generator",
+        fake_generator
+    )
+
+    response = client.post(
+        "/rag/answer",
+        json={"question": "Explain the syllabus"}
+    )
+
+    assert response.status_code == 502
+
+
+def test_rag_answer_empty_question():
+    response = client.post(
+        "/rag/answer",
+        json={"question": ""}
+    )
+
+    assert response.status_code == 422
+
+
+def test_rag_answer_missing_question():
+    response = client.post(
+        "/rag/answer",
+        json={}
+    )
+
+    assert response.status_code == 422

@@ -1,0 +1,426 @@
+[
+  {
+    "id": "T01",
+    "category": "text",
+    "question": "What topics are covered in Module I of Matrices and Calculus?",
+    "expected_pages": [
+      14
+    ],
+    "expected_keywords": [
+      "eigenvalues",
+      "eigenvectors",
+      "cayley-hamilton"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T02",
+    "category": "text",
+    "question": "Which topics are included in Module II of Matrices and Calculus?",
+    "expected_pages": [
+      14
+    ],
+    "expected_keywords": [
+      "partial derivatives",
+      "jacobians",
+      "lagrange multipliers"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T03",
+    "category": "text",
+    "question": "What is covered in Module VI of Matrices and Calculus?",
+    "expected_pages": [
+      15
+    ],
+    "expected_keywords": [
+      "fourier series",
+      "parseval"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T04",
+    "category": "text",
+    "question": "What programming concepts are covered in Module II of Problem Solving and Programming in C?",
+    "expected_pages": [
+      25
+    ],
+    "expected_keywords": [
+      "arithmetic operators",
+      "if else",
+      "loops"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T05",
+    "category": "text",
+    "question": "Which array and string operations are included in the C programming syllabus?",
+    "expected_pages": [
+      26
+    ],
+    "expected_keywords": [
+      "arrays",
+      "strings",
+      "linear search",
+      "binary search"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T06",
+    "category": "text",
+    "question": "What topics are taught under Functions and Pointers in C?",
+    "expected_pages": [
+      26
+    ],
+    "expected_keywords": [
+      "recursion",
+      "pointers",
+      "parameter passing"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T07",
+    "category": "text",
+    "question": "What are the six modules of Discrete Structures?",
+    "expected_pages": [
+      45
+    ],
+    "expected_keywords": [
+      "logics",
+      "combinatorics",
+      "graphs",
+      "boolean algebra"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T08",
+    "category": "text",
+    "question": "Which topics are covered in the Graphs module of Discrete Structures?",
+    "expected_pages": [
+      45
+    ],
+    "expected_keywords": [
+      "graph isomorphism",
+      "eulerian",
+      "hamiltonian"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T09",
+    "category": "text",
+    "question": "Name the two main textbook authors listed for Discrete Mathematics.",
+    "expected_pages": [
+      46
+    ],
+    "expected_keywords": [
+      "kenneth h. rosen",
+      "tremblay",
+      "manohar"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T10",
+    "category": "text",
+    "question": "What are the main topics in Atmospheric Chemistry?",
+    "expected_pages": [
+      53
+    ],
+    "expected_keywords": [
+      "greenhouse effect",
+      "smog",
+      "ozone layer depletion"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T11",
+    "category": "text",
+    "question": "Which water treatment methods are described in the Water Chemistry module?",
+    "expected_pages": [
+      54
+    ],
+    "expected_keywords": [
+      "ion exchange",
+      "zeolite",
+      "reverse osmosis"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "T12",
+    "category": "text",
+    "question": "What topics are included in the Data Cleaning, Preparation and Visualization module?",
+    "expected_pages": [
+      67
+    ],
+    "expected_keywords": [
+      "missing data",
+      "outliers",
+      "pandas",
+      "scatter plots"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "TB01",
+    "category": "table",
+    "question": "How many credits does Discrete Structures (24BSMA201) carry?",
+    "expected_pages": [
+      45
+    ],
+    "expected_keywords": [
+      "24BSMA201",
+      "discrete structures",
+      "4"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "TB02",
+    "category": "table",
+    "question": "How many credits does the Python for Data Science Laboratory with Theory course (24AIPT201) carry?",
+    "expected_pages": [
+      65
+    ],
+    "expected_keywords": [
+      "24AIPT201",
+      "python for data science",
+      "3"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "TB03",
+    "category": "table",
+    "question": "What is the course title and credit value for course code 24AIEL615?",
+    "expected_pages": [
+      9
+    ],
+    "expected_keywords": [
+      "24AIEL615",
+      "recommender systems",
+      "3"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "TB04",
+    "category": "table",
+    "question": "What is the course title for course code 24AIEL701?",
+    "expected_pages": [
+      9
+    ],
+    "expected_keywords": [
+      "24AIEL701",
+      "ai in robotics"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "TB05",
+    "category": "table",
+    "question": "What is the credit value of Project Phase-I (24AIIE712)?",
+    "expected_pages": [
+      11
+    ],
+    "expected_keywords": [
+      "24AIIE712",
+      "project phase-i",
+      "4"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "TB06",
+    "category": "table",
+    "question": "Which course is listed under course code 24ITIE603?",
+    "expected_pages": [
+      10
+    ],
+    "expected_keywords": [
+      "24ITIE603",
+      "node.js",
+      "complete guide"
+    ],
+    "answerable": true,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "S01",
+    "category": "scan",
+    "question": "What water quality standards are referenced in the Water Chemistry module?",
+    "expected_pages": [
+      54
+    ],
+    "expected_keywords": [
+      "who",
+      "bis",
+      "water quality"
+    ],
+    "answerable": true,
+    "evaluation_status": "pending_ocr",
+    "note": "Content-based question only; not evidence of OCR support."
+  },
+  {
+    "id": "S02",
+    "category": "scan",
+    "question": "Which processes are listed for municipal water treatment?",
+    "expected_pages": [
+      54
+    ],
+    "expected_keywords": [
+      "primary treatment",
+      "uv",
+      "ozonation",
+      "chlorination"
+    ],
+    "answerable": true,
+    "evaluation_status": "pending_ocr",
+    "note": "Content-based question only; not evidence of OCR support."
+  },
+  {
+    "id": "S03",
+    "category": "scan",
+    "question": "What soil-management approaches are mentioned for improving soil salinity?",
+    "expected_pages": [
+      54
+    ],
+    "expected_keywords": [
+      "leaching",
+      "soil amendments",
+      "crop rotation"
+    ],
+    "answerable": true,
+    "evaluation_status": "pending_ocr",
+    "note": "Content-based question only; not evidence of OCR support."
+  },
+  {
+    "id": "S04",
+    "category": "scan",
+    "question": "Which renewable energy sources are described in the Energy and Environment module?",
+    "expected_pages": [
+      54
+    ],
+    "expected_keywords": [
+      "solar",
+      "wind",
+      "geothermal",
+      "tidal"
+    ],
+    "answerable": true,
+    "evaluation_status": "pending_ocr",
+    "note": "Content-based question only; not evidence of OCR support."
+  },
+  {
+    "id": "S05",
+    "category": "scan",
+    "question": "Which Python libraries are covered in the data manipulation module?",
+    "expected_pages": [
+      66
+    ],
+    "expected_keywords": [
+      "pandas",
+      "series",
+      "dataframe"
+    ],
+    "answerable": true,
+    "evaluation_status": "pending_ocr",
+    "note": "Content-based question only; not evidence of OCR support."
+  },
+  {
+    "id": "S06",
+    "category": "scan",
+    "question": "What visualization types are listed in the Python syllabus?",
+    "expected_pages": [
+      67
+    ],
+    "expected_keywords": [
+      "line plots",
+      "bar plots",
+      "histograms",
+      "scatter plots"
+    ],
+    "answerable": true,
+    "evaluation_status": "pending_ocr",
+    "note": "Content-based question only; not evidence of OCR support."
+  },
+  {
+    "id": "U01",
+    "category": "unanswerable",
+    "question": "What is the exact placement percentage of the AI and Data Science department?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "answerable": false,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "U02",
+    "category": "unanswerable",
+    "question": "What is the current tuition fee for the entire B.Tech AI and Data Science programme?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "answerable": false,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "U03",
+    "category": "unanswerable",
+    "question": "Who is the current Head of the AI and Data Science department?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "answerable": false,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "U04",
+    "category": "unanswerable",
+    "question": "What is the college's latest NIRF engineering rank?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "answerable": false,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "U05",
+    "category": "unanswerable",
+    "question": "What is the average salary package received by the 2026 graduating batch?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "answerable": false,
+    "evaluation_status": "ready"
+  },
+  {
+    "id": "U06",
+    "category": "unanswerable",
+    "question": "What is the exact date of the next semester examination?",
+    "expected_pages": [],
+    "expected_keywords": [],
+    "answerable": false,
+    "evaluation_status": "ready"
+  }
+]

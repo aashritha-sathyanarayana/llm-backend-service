@@ -1,0 +1,12 @@
+{
+  "courses": [
+    {
+      "code": "24BSMA201",
+      "name": "Discrete Structures",
+      "credits": 4,
+      "semester": 2,
+      "department": "Artificial Intelligence and Data Science",
+      "college": "Sri Sairam Engineering College"
+    }
+  ]
+}

@@ -40,3 +40,11 @@ class ExtractedData(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     payments: list[Payment] = Field(default_factory=list)
+
+class RAGRequest(BaseModel):
+    question: str = Field(
+        ...,
+        min_length=1,
+        max_length=10000,
+        description="Question about the uploaded college documents"
+    )

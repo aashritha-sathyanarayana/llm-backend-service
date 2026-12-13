@@ -1,12 +1,19 @@
-
 FROM python:3.13-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
+# Install uv
+RUN pip install --no-cache-dir uv
 
-RUN pip install --no-cache-dir -r requirements.txt
+# Install dependencies from the locked project configuration
+COPY pyproject.toml uv.lock ./
 
+RUN uv sync --frozen --no-dev --no-install-project
+
+# Make the virtual environment available
+ENV PATH="/app/.venv/bin:$PATH"
+
+# Copy application code, data and prebuilt vector database
 COPY . .
 
 EXPOSE 8000

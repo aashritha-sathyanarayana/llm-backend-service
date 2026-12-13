@@ -12,7 +12,14 @@ from fastapi.responses import StreamingResponse
 
 from config import load_providers
 from router import route_request, stream_route_request
-from schemas import ChatRequest, ExtractRequest, ExtractedData
+from schemas import (
+    ChatRequest,
+    ExtractRequest,
+    ExtractedData,
+    RAGRequest,
+)
+
+from rag.answer import AnswerGenerator
 
 from cache import (
     get_cached,
@@ -21,6 +28,11 @@ from cache import (
     clear_expired
 )
 from fastapi.middleware.cors import CORSMiddleware
+
+from syllabus import get_syllabus_answer
+
+# Lazy singleton: initialize the RAG pipeline only when first requested.
+rag_answer_generator = None
 
 app = FastAPI(
     title="LLM Service",
@@ -69,7 +81,7 @@ async def health():
 
 @app.post("/chat")
 async def chat(request: ChatRequest):
-
+    syllabus_answer = get_syllabus_answer(request.message)
     messages = [
         {
             "role": "system",
@@ -85,6 +97,48 @@ async def chat(request: ChatRequest):
     cached = get_cached("chat", messages)
 
     async def event_generator():
+        # Handle known Sairam syllabus questions directly
+        if syllabus_answer:
+
+            print("SYLLABUS KNOWLEDGE HIT")
+
+            provider_name = "Sairam Knowledge Base"
+            model_name = "local-knowledge-base"
+
+            save_cached(
+                "chat",
+                messages,
+                {
+                    "answer": syllabus_answer,
+                    "provider": provider_name,
+                    "model": model_name,
+                    "response_time": 0,
+                    "failed_providers": []
+                }
+            )
+
+            yield "data: " + json.dumps({
+                "type": "start",
+                "provider": provider_name,
+                "cache_hit": False
+            }) + "\n\n"
+
+            yield "data: " + json.dumps({
+                "type": "token",
+                "token": syllabus_answer
+            }) + "\n\n"
+
+            yield "data: " + json.dumps({
+                "type": "done",
+                "provider": provider_name,
+                "model": model_name,
+                "response_time": 0,
+                "cache_hit": False
+            }) + "\n\n"
+
+            yield "data: [DONE]\n\n"
+
+            return
 
         if cached:
 
@@ -337,6 +391,44 @@ Return an empty payments list if no payment can be identified.
 
     return response_data
 
+@app.post("/rag/answer")
+async def rag_answer(request: RAGRequest):
+    global rag_answer_generator
+
+    start_time = time.perf_counter()
+
+    try:
+        # Initialize the RAG pipeline on its first request.
+        if rag_answer_generator is None:
+            rag_answer_generator = AnswerGenerator(
+                retrieval_top_k=20,
+                final_top_k=5,
+            )
+
+        result = await rag_answer_generator.generate(
+            request.question
+        )
+
+        result["total_execution_time"] = round(
+            time.perf_counter() - start_time, 4
+        )
+
+        return result
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        )
+
+    except RuntimeError as error:
+        raise HTTPException(
+            status_code=502,
+            detail={
+                "message": "RAG answer generation failed",
+                "error": str(error)
+            }
+        )
 
 @app.get("/cache/stats")
 async def cache_stats():
