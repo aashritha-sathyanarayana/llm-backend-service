@@ -46,7 +46,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://llm-studio-frontend.vercel.app",
+        "https://llm-studio-frontend-2ktp.vercel.app",
     ],
     allow_credentials=False,
     allow_methods=["*"],
